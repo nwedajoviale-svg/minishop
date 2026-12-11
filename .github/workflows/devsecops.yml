@@ -23,3 +23,16 @@ jobs:
         run: npm run lint:html
       - name: Valider le CSS (Stylelint)
         run: npm run lint:css
+  
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer tout l'historique Git
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Détecter les secrets avec Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
